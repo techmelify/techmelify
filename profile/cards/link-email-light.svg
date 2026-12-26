@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="80" viewBox="0 0 300 80">
+  <defs><style>.build{animation:cycle 11s ease-in-out infinite}@keyframes cycle{0%{opacity:0}10%{opacity:1}80%{opacity:1}90%{opacity:0}100%{opacity:0}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important}}</style></defs>
+  <rect width="300" height="80" rx="12" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="1"/>
+  <g class="build">
+    <rect x="8" y="8" width="284" height="64" rx="10" fill="#FBF3EC" stroke="#EAD3CC"/>
+    <text x="150" y="48" font-family="ui-monospace,monospace" font-size="18" fill="#1E0B0C" text-anchor="middle">Email</text></g>
+</svg>

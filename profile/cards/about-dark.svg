@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320">
+  <defs><style>.commit{opacity:0;animation:fadeIn .5s ease-out forwards}@keyframes fadeIn{to{opacity:1}}
+.build{animation:cycle 13s ease-in-out infinite}@keyframes cycle{0%{opacity:0}10%{opacity:1}80%{opacity:1}90%{opacity:0}100%{opacity:0}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important}}</style></defs>
+  <rect width="1280" height="320" rx="12" fill="#140A0B" stroke="#2E1A1C" stroke-width="1"/>
+  <g class="build"><text x="40" y="40" font-family="ui-monospace,monospace" font-size="16" fill="#A98F8B">git log --graph --oneline</text><g class="commit" style="animation-delay:0.40s">
+      <circle cx="48" cy="70" r="6" fill="#E1141A"/>
+      <line x1="48" y1="76" x2="48" y2="119" stroke="#2E1A1C" stroke-width="2"/>
+      <text x="72" y="64" font-family="ui-monospace,monospace" font-size="14" fill="#A98F8B">7d7de7a (HEAD -> main)</text>
+      <text x="72" y="86" font-family="ui-monospace,monospace" font-size="18" fill="#FBF3EC">Building vigil-tde – real-time threat detection engine</text>
+      <text x="1100" y="76" font-family="ui-monospace,monospace" font-size="14" fill="#A98F8B" text-anchor="end">2026-12-26</text>
+    </g><g class="commit" style="animation-delay:0.75s">
+      <circle cx="48" cy="125" r="6" fill="#E1141A"/>
+      <line x1="48" y1="131" x2="48" y2="174" stroke="#2E1A1C" stroke-width="2"/>
+      <text x="72" y="119" font-family="ui-monospace,monospace" font-size="14" fill="#A98F8B">56dccd4</text>
+      <text x="72" y="141" font-family="ui-monospace,monospace" font-size="18" fill="#FBF3EC">Shipping cybersecurity-projects (70 original labs)</text>
+      <text x="1100" y="131" font-family="ui-monospace,monospace" font-size="14" fill="#A98F8B" text-anchor="end">2026-11-20</text>
+    </g><g class="commit" style="animation-delay:1.10s">
+      <circle cx="48" cy="180" r="6" fill="#E1141A"/>
+      <line x1="48" y1="186" x2="48" y2="229" stroke="#2E1A1C" stroke-width="2"/>
+      <text x="72" y="174" font-family="ui-monospace,monospace" font-size="14" fill="#A98F8B">2de70f4</text>
+      <text x="72" y="196" font-family="ui-monospace,monospace" font-size="18" fill="#FBF3EC">Launched grand-line-casino (One Piece play-money casino)</text>
+      <text x="1100" y="186" font-family="ui-monospace,monospace" font-size="14" fill="#A98F8B" text-anchor="end">2026-12-11</text>
+    </g><g class="commit" style="animation-delay:1.45s">
+      <circle cx="48" cy="235" r="6" fill="#E1141A"/>
+      
+      <text x="72" y="229" font-family="ui-monospace,monospace" font-size="14" fill="#A98F8B">18f15a3</text>
+      <text x="72" y="251" font-family="ui-monospace,monospace" font-size="18" fill="#FBF3EC">Started the GitHub journey</text>
+      <text x="1100" y="241" font-family="ui-monospace,monospace" font-size="14" fill="#A98F8B" text-anchor="end">2026-09-09</text>
+    </g></g>
+</svg>

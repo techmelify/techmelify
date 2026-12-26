@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340">
+  <defs><style>.tile{opacity:0;animation:flipIn .5s ease-out forwards}@keyframes flipIn{from{opacity:0;transform:rotateY(90deg)}to{opacity:1}}
+.build{animation:cycle 12s ease-in-out infinite}@keyframes cycle{0%{opacity:0}8%{opacity:1}78%{opacity:1}88%{opacity:0}100%{opacity:0}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important}}</style></defs>
+  <rect width="1280" height="340" rx="12" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="1"/>
+  <g class="build"><text x="40" y="40" font-family="ui-monospace,monospace" font-size="16" fill="#7A5E5A">stack</text><g class="tile" style="animation-delay:0.15s">
+      <rect x="40" y="60" width="140" height="140" rx="10" fill="#FBF3EC" stroke="#EAD3CC"/>
+      <rect x="85" y="90" width="50" height="50" rx="8" fill="#F08A80"/>
+      <text x="110" y="180" font-family="ui-monospace,monospace" font-size="13" fill="#1E0B0C" text-anchor="middle">Python</text>
+    </g><g class="tile" style="animation-delay:0.23s">
+      <rect x="196" y="60" width="140" height="140" rx="10" fill="#FBF3EC" stroke="#EAD3CC"/>
+      <rect x="241" y="90" width="50" height="50" rx="8" fill="#F08A80"/>
+      <text x="266" y="180" font-family="ui-monospace,monospace" font-size="13" fill="#1E0B0C" text-anchor="middle">JavaScript</text>
+    </g><g class="tile" style="animation-delay:0.31s">
+      <rect x="352" y="60" width="140" height="140" rx="10" fill="#FBF3EC" stroke="#EAD3CC"/>
+      <rect x="397" y="90" width="50" height="50" rx="8" fill="#F08A80"/>
+      <text x="422" y="180" font-family="ui-monospace,monospace" font-size="13" fill="#1E0B0C" text-anchor="middle">FastAPI</text>
+    </g><g class="tile" style="animation-delay:0.39s">
+      <rect x="508" y="60" width="140" height="140" rx="10" fill="#FBF3EC" stroke="#EAD3CC"/>
+      <rect x="553" y="90" width="50" height="50" rx="8" fill="#F08A80"/>
+      <text x="578" y="180" font-family="ui-monospace,monospace" font-size="13" fill="#1E0B0C" text-anchor="middle">Zeek</text>
+    </g><g class="tile" style="animation-delay:0.47s">
+      <rect x="664" y="60" width="140" height="140" rx="10" fill="#FBF3EC" stroke="#EAD3CC"/>
+      <rect x="709" y="90" width="50" height="50" rx="8" fill="#F08A80"/>
+      <text x="734" y="180" font-family="ui-monospace,monospace" font-size="13" fill="#1E0B0C" text-anchor="middle">MITRE ATT&amp;CK</text>
+    </g><g class="tile" style="animation-delay:0.55s">
+      <rect x="820" y="60" width="140" height="140" rx="10" fill="#FBF3EC" stroke="#EAD3CC"/>
+      <rect x="865" y="90" width="50" height="50" rx="8" fill="#F08A80"/>
+      <text x="890" y="180" font-family="ui-monospace,monospace" font-size="13" fill="#1E0B0C" text-anchor="middle">Docker</text>
+    </g><g class="tile" style="animation-delay:0.63s">
+      <rect x="976" y="60" width="140" height="140" rx="10" fill="#FBF3EC" stroke="#EAD3CC"/>
+      <rect x="1021" y="90" width="50" height="50" rx="8" fill="#F08A80"/>
+      <text x="1046" y="180" font-family="ui-monospace,monospace" font-size="13" fill="#1E0B0C" text-anchor="middle">Linux</text>
+    </g><g class="tile" style="animation-delay:0.71s">
+      <rect x="1132" y="60" width="140" height="140" rx="10" fill="#FBF3EC" stroke="#EAD3CC"/>
+      <rect x="1177" y="90" width="50" height="50" rx="8" fill="#F08A80"/>
+      <text x="1202" y="180" font-family="ui-monospace,monospace" font-size="13" fill="#1E0B0C" text-anchor="middle">YAML</text>
+    </g><g class="tile" style="animation-delay:0.79s">
+      <rect x="40" y="216" width="140" height="140" rx="10" fill="#FBF3EC" stroke="#EAD3CC"/>
+      <rect x="85" y="246" width="50" height="50" rx="8" fill="#F08A80"/>
+      <text x="110" y="336" font-family="ui-monospace,monospace" font-size="13" fill="#1E0B0C" text-anchor="middle">HTML</text>
+    </g><g class="tile" style="animation-delay:0.87s">
+      <rect x="196" y="216" width="140" height="140" rx="10" fill="#FBF3EC" stroke="#EAD3CC"/>
+      <rect x="241" y="246" width="50" height="50" rx="8" fill="#F08A80"/>
+      <text x="266" y="336" font-family="ui-monospace,monospace" font-size="13" fill="#1E0B0C" text-anchor="middle">CSS</text>
+    </g><g class="tile" style="animation-delay:0.95s">
+      <rect x="352" y="216" width="140" height="140" rx="10" fill="#FBF3EC" stroke="#EAD3CC"/>
+      <rect x="397" y="246" width="50" height="50" rx="8" fill="#F08A80"/>
+      <text x="422" y="336" font-family="ui-monospace,monospace" font-size="13" fill="#1E0B0C" text-anchor="middle">Git</text>
+    </g><g class="tile" style="animation-delay:1.03s">
+      <rect x="508" y="216" width="140" height="140" rx="10" fill="#FBF3EC" stroke="#EAD3CC"/>
+      <rect x="553" y="246" width="50" height="50" rx="8" fill="#F08A80"/>
+      <text x="578" y="336" font-family="ui-monospace,monospace" font-size="13" fill="#1E0B0C" text-anchor="middle">SQL</text>
+    </g><g class="tile" style="animation-delay:1.11s">
+      <rect x="664" y="216" width="140" height="140" rx="10" fill="#FBF3EC" stroke="#EAD3CC"/>
+      <rect x="709" y="246" width="50" height="50" rx="8" fill="#F08A80"/>
+      <text x="734" y="336" font-family="ui-monospace,monospace" font-size="13" fill="#1E0B0C" text-anchor="middle">Bash</text>
+    </g><g class="tile" style="animation-delay:1.19s">
+      <rect x="820" y="216" width="140" height="140" rx="10" fill="#FBF3EC" stroke="#EAD3CC"/>
+      <rect x="865" y="246" width="50" height="50" rx="8" fill="#F08A80"/>
+      <text x="890" y="336" font-family="ui-monospace,monospace" font-size="13" fill="#1E0B0C" text-anchor="middle">Wireshark</text>
+    </g><g class="tile" style="animation-delay:1.27s">
+      <rect x="976" y="216" width="140" height="140" rx="10" fill="#FBF3EC" stroke="#EAD3CC"/>
+      <rect x="1021" y="246" width="50" height="50" rx="8" fill="#F08A80"/>
+      <text x="1046" y="336" font-family="ui-monospace,monospace" font-size="13" fill="#1E0B0C" text-anchor="middle">Suricata</text>
+    </g><g class="tile" style="animation-delay:1.35s">
+      <rect x="1132" y="216" width="140" height="140" rx="10" fill="#FBF3EC" stroke="#EAD3CC"/>
+      <rect x="1177" y="246" width="50" height="50" rx="8" fill="#F08A80"/>
+      <text x="1202" y="336" font-family="ui-monospace,monospace" font-size="13" fill="#1E0B0C" text-anchor="middle">Elastic</text>
+    </g></g>
+</svg>
