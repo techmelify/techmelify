@@ -1,0 +1,79 @@
+{
+  "username": "techmelify",
+  "shortName": "MELINA",
+  "role": "Cybersecurity engineer & builder of detection tools",
+  "location": "Greece",
+  "about": [
+    {
+      "message": "Building vigil-tde – real-time threat detection engine",
+      "date": "2026-12-26"
+    },
+    {
+      "message": "Shipping cybersecurity-projects (70 original labs)",
+      "date": "2026-11-20"
+    },
+    {
+      "message": "Launched grand-line-casino (One Piece play-money casino)",
+      "date": "2026-12-11"
+    },
+    {
+      "message": "Started the GitHub journey",
+      "date": "2026-09-09"
+    }
+  ],
+  "stack": [
+    "Python",
+    "JavaScript",
+    "FastAPI",
+    "Zeek",
+    "MITRE ATT&CK",
+    "Docker",
+    "Linux",
+    "YAML",
+    "HTML",
+    "CSS",
+    "Git",
+    "SQL",
+    "Bash",
+    "Wireshark",
+    "Suricata",
+    "Elastic"
+  ],
+  "projects": [
+    {
+      "name": "vigil-tde",
+      "url": "https://github.com/techmelify/vigil-tde",
+      "description": "Lightweight real-time Threat Detection Engine (mini-SIEM) with YAML rules, correlation & dashboard",
+      "language": "Python",
+      "tags": ["siem", "detection", "fastapi"]
+    },
+    {
+      "name": "cybersecurity-projects",
+      "url": "https://github.com/techmelify/cybersecurity-projects",
+      "description": "Original implementations of 70 cybersecurity projects, built in tier order with tests",
+      "language": "Python",
+      "tags": ["labs", "security", "learning"]
+    },
+    {
+      "name": "grand-line-casino",
+      "url": "https://github.com/techmelify/grand-line-casino",
+      "description": "One Piece-inspired play-money casino built with plain HTML, CSS & JavaScript",
+      "language": "JavaScript",
+      "tags": ["game", "frontend", "fun"]
+    },
+    {
+      "name": "techmelify",
+      "url": "https://github.com/techmelify/techmelify",
+      "description": "My GitHub profile README – everything made of contribution squares",
+      "language": "SVG",
+      "tags": ["profile", "readme", "svg"]
+    }
+  ],
+  "links": {
+    "instagram": "https://instagram.com/",
+    "github": "https://github.com/techmelify",
+    "linkedin": "https://www.linkedin.com/in/melina-mitsioni",
+    "email": "mailto:"
+  },
+  "accent": "red"
+}
