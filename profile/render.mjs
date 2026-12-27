@@ -350,7 +350,7 @@ async function renderStack(mode) {
 
     let iconSvg = '';
     if (icon && icon.path) {
-      iconSvg = `<g transform="translate(${x + 42},${y + 28}) scale(0.55)" fill="#${icon.hex}">${icon.path}</g>`;
+      iconSvg = `<g transform="translate(${x + 42},${y + 28}) scale(0.55)" fill="#${icon.hex}"><path d="${icon.path}"/></g>`;
     } else {
       const initial = tool.trim().charAt(0).toUpperCase();
       iconSvg = `<rect x="${x + 45}" y="${y + 35}" width="50" height="50" rx="10" fill="${c.squares[2]}"/>
