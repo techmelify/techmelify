@@ -25,19 +25,19 @@
     "Python",
     "JavaScript",
     "FastAPI",
-    "Zeek",
-    "MITRE ATT&CK",
     "Docker",
     "Linux",
-    "YAML",
-    "HTML",
-    "CSS",
     "Git",
-    "SQL",
-    "Bash",
     "Wireshark",
-    "Suricata",
-    "Elastic"
+    "Elasticsearch",
+    "Ubuntu",
+    "YAML",
+    "PostgreSQL",
+    "Nginx",
+    "Kubernetes",
+    "Go",
+    "Rust",
+    "GitHub"
   ],
   "projects": [
     {

@@ -1,3 +1,4 @@
+
 #!/usr/bin/env node
 /**
  * Renders every card (light + dark) as self-contained animated SVGs
@@ -162,7 +163,7 @@ async function renderHeader(mode) {
     }
   }
 
-   // Name – compact so full MELINA fits
+  // Name – compact so full MELINA fits
   let nameSvg = '';
   const letterW = 4;
   const scale = 4;
@@ -226,24 +227,29 @@ async function renderStack(mode) {
     const x = 40 + col * 156, y = 60 + row * 156;
     const delay = (0.15 + i * 0.08).toFixed(2);
 
-    // better icon matching with aliases
     let iconSvg = '';
     const aliases = {
       'html': 'html5', 'css': 'css3', 'sql': 'postgresql', 'bash': 'gnubash',
-      'zeek': 'zeek', 'suricata': 'suricata', 'yaml': 'yaml', 'elastic': 'elastic',
+      'yaml': 'yaml', 'elastic': 'elasticsearch', 'elasticsearch': 'elasticsearch',
       'wireshark': 'wireshark', 'linux': 'linux', 'git': 'git', 'docker': 'docker',
-      'python': 'python', 'javascript': 'javascript', 'fastapi': 'fastapi'
+      'python': 'python', 'javascript': 'javascript', 'fastapi': 'fastapi',
+      'ubuntu': 'ubuntu', 'postgresql': 'postgresql', 'nginx': 'nginx',
+      'kubernetes': 'kubernetes', 'go': 'go', 'rust': 'rust', 'github': 'github',
+      'node.js': 'nodedotjs', 'nodejs': 'nodedotjs'
     };
-    const slug = aliases[tool.toLowerCase()] || tool.toLowerCase().replace(/[\s.]/g, '').replace('++', 'plusplus');
+    const raw = tool.toLowerCase();
+    const slug = aliases[raw] || raw.replace(/[\s.+]/g, '').replace('++', 'plusplus');
     const iconKey = Object.keys(simpleIcons).find(k => {
       const ic = simpleIcons[k];
-      return ic && (ic.slug === slug || ic.title.toLowerCase() === tool.toLowerCase() || ic.slug === tool.toLowerCase());
+      return ic && (ic.slug === slug || ic.title.toLowerCase() === raw || ic.slug === raw.replace(/\s+/g, ''));
     });
     if (iconKey) {
       const ic = simpleIcons[iconKey];
       iconSvg = `<g transform="translate(${x + 42},${y + 28}) scale(0.55)" fill="#${ic.hex}">${ic.path}</g>`;
     } else {
-      iconSvg = `<rect x="${x + 45}" y="${y + 30}" width="50" height="50" rx="8" fill="${c.squares[2]}"/>`;
+      const initial = tool.trim().charAt(0).toUpperCase();
+      iconSvg = `<rect x="${x + 42}" y="${y + 32}" width="56" height="56" rx="12" fill="${c.squares[2]}"/>
+                 <text x="${x + 70}" y="${y + 68}" font-family="ui-monospace,monospace" font-size="28" fill="${c.text}" text-anchor="middle" font-weight="600">${initial}</text>`;
     }
 
     tiles += `<g class="tile" style="animation-delay:${delay}s">
