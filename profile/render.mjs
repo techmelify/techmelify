@@ -161,11 +161,11 @@ async function renderHeader(mode) {
     }
   }
 
-  // Name – compact so full MELINA fits
+  // Name – moved further right so it doesn't stick to the picture
   let nameSvg = '';
   const letterW = 4;
   const scale = 4;
-  const startX = 500;
+  const startX = 520;
   const startY = 100;
   let col = 0;
 
@@ -189,8 +189,8 @@ async function renderHeader(mode) {
 @keyframes cycle{0%{opacity:0}8%{opacity:1}78%{opacity:1}88%{opacity:0}100%{opacity:0}}`;
 
   const content = `<g class="build">${avatarSvg}${nameSvg}
-    <text x="460" y="220" font-family="ui-monospace,monospace" font-size="22" fill="${c.text}">${escapeXml(CONFIG.role||'')}</text>
-    <text x="460" y="255" font-family="ui-monospace,monospace" font-size="18" fill="${c.secondary}">${escapeXml(CONFIG.location||'')}</text>
+    <text x="520" y="220" font-family="ui-monospace,monospace" font-size="22" fill="${c.text}">${escapeXml(CONFIG.role||'')}</text>
+    <text x="520" y="255" font-family="ui-monospace,monospace" font-size="18" fill="${c.secondary}">${escapeXml(CONFIG.location||'')}</text>
     ${sampleLabel(mode)}</g>`;
   return cardShell(w, h, mode, content, css);
 }
@@ -220,34 +220,30 @@ async function renderStack(mode) {
   const c = COLORS[mode];
   const tools = (CONFIG.stack || []).slice(0, 16);
   let tiles = '';
+
   tools.forEach((tool, i) => {
-    const col = i % 8, row = Math.floor(i / 8);
-    const x = 40 + col * 156, y = 60 + row * 156;
+    const col = i % 8;
+    const row = Math.floor(i / 8);
+    const x = 40 + col * 156;
+    const y = 60 + row * 156;
     const delay = (0.15 + i * 0.08).toFixed(2);
 
-    let iconSvg = '';
-    const aliases = {
-      'html': 'html5', 'css': 'css3', 'sql': 'postgresql', 'bash': 'gnubash',
-      'yaml': 'yaml', 'elastic': 'elasticsearch', 'elasticsearch': 'elasticsearch',
-      'wireshark': 'wireshark', 'linux': 'linux', 'git': 'git', 'docker': 'docker',
-      'python': 'python', 'javascript': 'javascript', 'fastapi': 'fastapi',
-      'ubuntu': 'ubuntu', 'postgresql': 'postgresql', 'nginx': 'nginx',
-      'kubernetes': 'kubernetes', 'go': 'go', 'rust': 'rust', 'github': 'github',
-      'node.js': 'nodedotjs', 'nodejs': 'nodedotjs'
-    };
-    const raw = tool.toLowerCase();
-    const slug = aliases[raw] || raw.replace(/[\s.+]/g, '').replace('++', 'plusplus');
-    const iconKey = Object.keys(simpleIcons).find(k => {
+    // Find icon by exact title
+    let icon = null;
+    const name = tool.toLowerCase();
+    const key = Object.keys(simpleIcons).find(k => {
       const ic = simpleIcons[k];
-      return ic && (ic.slug === slug || ic.title.toLowerCase() === raw || ic.slug === raw.replace(/\s+/g, ''));
+      return ic && ic.title && ic.title.toLowerCase() === name;
     });
-    if (iconKey) {
-      const ic = simpleIcons[iconKey];
-      iconSvg = `<g transform="translate(${x + 42},${y + 28}) scale(0.55)" fill="#${ic.hex}">${ic.path}</g>`;
+    if (key) icon = simpleIcons[key];
+
+    let iconSvg = '';
+    if (icon && icon.path) {
+      iconSvg = `<g transform="translate(${x + 42},${y + 28}) scale(0.55)" fill="#${icon.hex}">${icon.path}</g>`;
     } else {
       const initial = tool.trim().charAt(0).toUpperCase();
-      iconSvg = `<rect x="${x + 42}" y="${y + 32}" width="56" height="56" rx="12" fill="${c.squares[2]}"/>
-                 <text x="${x + 70}" y="${y + 68}" font-family="ui-monospace,monospace" font-size="28" fill="${c.text}" text-anchor="middle" font-weight="600">${initial}</text>`;
+      iconSvg = `<rect x="${x + 45}" y="${y + 35}" width="50" height="50" rx="10" fill="${c.squares[2]}"/>
+                 <text x="${x + 70}" y="${y + 68}" font-family="ui-monospace,monospace" font-size="26" fill="${c.text}" text-anchor="middle">${initial}</text>`;
     }
 
     tiles += `<g class="tile" style="animation-delay:${delay}s">
@@ -256,8 +252,10 @@ async function renderStack(mode) {
       <text x="${x + 70}" y="${y + 120}" font-family="ui-monospace,monospace" font-size="13" fill="${c.text}" text-anchor="middle">${escapeXml(tool)}</text>
     </g>`;
   });
+
   const css = `.tile{opacity:0;animation:flipIn .5s ease-out forwards}@keyframes flipIn{from{opacity:0;transform:rotateY(90deg)}to{opacity:1}}
 .build{animation:cycle 12s ease-in-out infinite}@keyframes cycle{0%{opacity:0}8%{opacity:1}78%{opacity:1}88%{opacity:0}100%{opacity:0}}`;
+
   return cardShell(1280, 340, mode, `<g class="build"><text x="40" y="40" font-family="ui-monospace,monospace" font-size="16" fill="${c.secondary}">stack</text>${tiles}${sampleLabel(mode)}</g>`, css);
 }
 
