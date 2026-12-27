@@ -162,10 +162,10 @@ async function renderHeader(mode) {
   }
 
   let nameSvg = '';
-  const letterW = 4;
-  const scale = 4;
-  const startX = 520;
-  const startY = 100;
+   const letterW = 5;
+  const scale = 7;
+  const startX = 480;
+  const startY = 90;  
   let col = 0;
 
   for (const ch of name) {
