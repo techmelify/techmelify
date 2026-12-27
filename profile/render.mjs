@@ -163,25 +163,24 @@ async function renderHeader(mode) {
 
   let nameSvg = '';
   const letterW = 5;
-  const scale = 10;
-  const startX = 480;
-  const startY = 80;
-  let col = 0;
+  const scale = 9;
+  const startX = 500;
+  const startY = 85;  let letterIndex = 0;
 
   for (const ch of name) {
     const glyph = PIXEL_FONT[ch] || PIXEL_FONT[' '];
     for (let row = 0; row < 7; row++) {
       for (let bit = 0; bit < 5; bit++) {
         if (glyph[row] & (1 << (4 - bit))) {
-          const delay = (col * 0.04 + row * 0.015).toFixed(3);
-          nameSvg += `<rect x="${startX + (col * letterW + bit) * scale}" y="${startY + row * scale}" width="${scale - 1}" height="${scale - 1}" rx="1.2" fill="${c.squares[3]}" class="letter" style="animation-delay:${delay}s"/>`;
+          const delay = (letterIndex * 0.04 + row * 0.015).toFixed(3);
+          const x = startX + (letterIndex * (letterW + 1) + bit) * scale;
+          nameSvg += `<rect x="${x}" y="${startY + row * scale}" width="${scale - 1}" height="${scale - 1}" rx="1.2" fill="${c.squares[3]}" class="letter" style="animation-delay:${delay}s"/>`;
         }
       }
     }
-    col += letterW;
-  }
-
-  const css = `.sq{opacity:0;animation:pop .4s ease-out forwards}.letter{opacity:0;animation:lightUp .5s ease-out forwards}
+    letterIndex++;
+  }  
+const css = `.sq{opacity:0;animation:pop .4s ease-out forwards}.letter{opacity:0;animation:lightUp .5s ease-out forwards}
 @keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
 @keyframes lightUp{from{opacity:0}to{opacity:1}}
 .build{animation:cycle 12s ease-in-out infinite}
