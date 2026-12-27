@@ -162,12 +162,12 @@ async function renderHeader(mode) {
     }
   }
 
-  // Name – tighter so full "MELINA" fits
+   // Name – compact so full MELINA fits
   let nameSvg = '';
-  const letterW = 5;
-  const scale = 5.5;
-  const startX = 430;
-  const startY = 95;
+  const letterW = 4;
+  const scale = 4;
+  const startX = 400;
+  const startY = 100;
   let col = 0;
 
   for (const ch of name) {
