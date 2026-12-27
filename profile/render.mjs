@@ -1,5 +1,3 @@
-
-#!/usr/bin/env node
 /**
  * Renders every card (light + dark) as self-contained animated SVGs
  * and writes README.md. Uses sample data when github.json is missing.
