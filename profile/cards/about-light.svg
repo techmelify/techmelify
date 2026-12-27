@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320">
-  <defs><style>.commit{opacity:0;animation:fadeIn .5s ease-out forwards}@keyframes fadeIn{to{opacity:1}}
+  <defs><style>
+    .commit{opacity:0;animation:fadeIn .5s ease-out forwards}@keyframes fadeIn{to{opacity:1}}
 .build{animation:cycle 13s ease-in-out infinite}@keyframes cycle{0%{opacity:0}10%{opacity:1}80%{opacity:1}90%{opacity:0}100%{opacity:0}}
-  @media (prefers-reduced-motion: reduce){*{animation:none!important}}</style></defs>
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style></defs>
   <rect width="1280" height="320" rx="12" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="1"/>
   <g class="build"><text x="40" y="40" font-family="ui-monospace,monospace" font-size="16" fill="#7A5E5A">git log --graph --oneline</text><g class="commit" style="animation-delay:0.40s">
       <circle cx="48" cy="70" r="6" fill="#E1141A"/>
