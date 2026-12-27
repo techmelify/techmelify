@@ -163,9 +163,10 @@ async function renderHeader(mode) {
 
   let nameSvg = '';
   const letterW = 5;
-  const scale = 9;
-  const startX = 500;
-  const startY = 85;  let letterIndex = 0;
+  const scale = 8;
+  const startX = 470;
+  const startY = 85;  
+  let letterIndex = 0;
 
   for (const ch of name) {
     const glyph = PIXEL_FONT[ch] || PIXEL_FONT[' '];
@@ -173,7 +174,7 @@ async function renderHeader(mode) {
       for (let bit = 0; bit < 5; bit++) {
         if (glyph[row] & (1 << (4 - bit))) {
           const delay = (letterIndex * 0.04 + row * 0.015).toFixed(3);
-          const x = startX + (letterIndex * (letterW + 1) + bit) * scale;
+          const x = startX + (letterIndex * letterW + bit) * scale;
           nameSvg += `<rect x="${x}" y="${startY + row * scale}" width="${scale - 1}" height="${scale - 1}" rx="1.2" fill="${c.squares[3]}" class="letter" style="animation-delay:${delay}s"/>`;
         }
       }
