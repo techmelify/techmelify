@@ -40,35 +40,36 @@
     "GitHub"
   ],
   "projects": [
-  {
-    "name": "vigil-tde",
-    "url": "https://github.com/techmelify/vigil-tde",
-    "description": "Real-time Threat Detection Engine with YAML rules",
-    "language": "Python",
-    "tags": ["siem", "detection", "fastapi"]
-  },
-  {
-    "name": "cybersecurity-projects",
-    "url": "https://github.com/techmelify/cybersecurity-projects",
-    "description": "70 original cybersecurity labs built in tier order",
-    "language": "Python",
-    "tags": ["labs", "security", "learning"]
-  },
-  {
-    "name": "grand-line-casino",
-    "url": "https://github.com/techmelify/grand-line-casino",
-    "description": "One Piece play-money casino in HTML/CSS/JS",
-    "language": "JavaScript",
-    "tags": ["game", "frontend", "fun"]
-  },
-  {
-    "name": "techmelify",
-    "url": "https://github.com/techmelify/techmelify",
-    "description": "GitHub profile README made of squares",
-    "language": "SVG",
-    "tags": ["profile", "readme", "svg"]
-  }
-]  "links": {
+    {
+      "name": "vigil-tde",
+      "url": "https://github.com/techmelify/vigil-tde",
+      "description": "Real-time Threat Detection Engine with YAML rules",
+      "language": "Python",
+      "tags": ["siem", "detection", "fastapi"]
+    },
+    {
+      "name": "cybersecurity-projects",
+      "url": "https://github.com/techmelify/cybersecurity-projects",
+      "description": "70 original cybersecurity labs built in tier order",
+      "language": "Python",
+      "tags": ["labs", "security", "learning"]
+    },
+    {
+      "name": "grand-line-casino",
+      "url": "https://github.com/techmelify/grand-line-casino",
+      "description": "One Piece play-money casino in HTML/CSS/JS",
+      "language": "JavaScript",
+      "tags": ["game", "frontend", "fun"]
+    },
+    {
+      "name": "techmelify",
+      "url": "https://github.com/techmelify/techmelify",
+      "description": "GitHub profile README made of squares",
+      "language": "SVG",
+      "tags": ["profile", "readme", "svg"]
+    }
+  ],
+  "links": {
     "instagram": "https://instagram.com/",
     "github": "https://github.com/techmelify",
     "linkedin": "https://www.linkedin.com/in/melina-mitsioni",
