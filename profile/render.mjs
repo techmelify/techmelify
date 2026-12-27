@@ -161,7 +161,6 @@ async function renderHeader(mode) {
     }
   }
 
-  // Name – moved further right so it doesn't stick to the picture
   let nameSvg = '';
   const letterW = 4;
   const scale = 4;
@@ -221,6 +220,25 @@ async function renderStack(mode) {
   const tools = (CONFIG.stack || []).slice(0, 16);
   let tiles = '';
 
+  const iconMap = {
+    'python': 'siPython',
+    'javascript': 'siJavascript',
+    'fastapi': 'siFastapi',
+    'docker': 'siDocker',
+    'linux': 'siLinux',
+    'git': 'siGit',
+    'wireshark': 'siWireshark',
+    'elasticsearch': 'siElasticsearch',
+    'ubuntu': 'siUbuntu',
+    'yaml': 'siYaml',
+    'postgresql': 'siPostgresql',
+    'nginx': 'siNginx',
+    'kubernetes': 'siKubernetes',
+    'go': 'siGo',
+    'rust': 'siRust',
+    'github': 'siGithub'
+  };
+
   tools.forEach((tool, i) => {
     const col = i % 8;
     const row = Math.floor(i / 8);
@@ -228,18 +246,12 @@ async function renderStack(mode) {
     const y = 60 + row * 156;
     const delay = (0.15 + i * 0.08).toFixed(2);
 
-    // Find icon by exact title
-    let icon = null;
-    const name = tool.toLowerCase();
-    const key = Object.keys(simpleIcons).find(k => {
-      const ic = simpleIcons[k];
-      return ic && ic.title && ic.title.toLowerCase() === name;
-    });
-    if (key) icon = simpleIcons[key];
+    const key = iconMap[tool.toLowerCase()];
+    const icon = key ? simpleIcons[key] : null;
 
     let iconSvg = '';
     if (icon && icon.path) {
-      iconSvg = `<g transform="translate(${x + 42},${y + 28}) scale(0.55)" fill="#${icon.hex}">${icon.path}</g>`;
+      iconSvg = `<g transform="translate(${x + 42},${y + 28}) scale(0.55)" fill="#${icon.hex}"><path d="${icon.path}"/></g>`;
     } else {
       const initial = tool.trim().charAt(0).toUpperCase();
       iconSvg = `<rect x="${x + 45}" y="${y + 35}" width="50" height="50" rx="10" fill="${c.squares[2]}"/>
@@ -313,61 +325,28 @@ async function renderLanguages(mode) {
   return cardShell(630, 380, mode, `<g class="build"><text x="30" y="36" font-family="ui-monospace,monospace" font-size="16" fill="${c.secondary}">languages</text>${grid}${legend}${sampleLabel(mode)}</g>`, css);
 }
 
-async function renderStack(mode) {
+async function renderStreak(mode) {
   const c = COLORS[mode];
-  const tools = (CONFIG.stack || []).slice(0, 16);
-  let tiles = '';
-
-  // Direct map to simple-icons export names
-  const iconMap = {
-    'python': 'siPython',
-    'javascript': 'siJavascript',
-    'fastapi': 'siFastapi',
-    'docker': 'siDocker',
-    'linux': 'siLinux',
-    'git': 'siGit',
-    'wireshark': 'siWireshark',
-    'elasticsearch': 'siElasticsearch',
-    'ubuntu': 'siUbuntu',
-    'yaml': 'siYaml',
-    'postgresql': 'siPostgresql',
-    'nginx': 'siNginx',
-    'kubernetes': 'siKubernetes',
-    'go': 'siGo',
-    'rust': 'siRust',
-    'github': 'siGithub'
-  };
-
-  tools.forEach((tool, i) => {
-    const col = i % 8;
-    const row = Math.floor(i / 8);
-    const x = 40 + col * 156;
-    const y = 60 + row * 156;
-    const delay = (0.15 + i * 0.08).toFixed(2);
-
-    const key = iconMap[tool.toLowerCase()];
-    const icon = key ? simpleIcons[key] : null;
-
-    let iconSvg = '';
-    if (icon && icon.path) {
-      iconSvg = `<g transform="translate(${x + 42},${y + 28}) scale(0.55)" fill="#${icon.hex}"><path d="${icon.path}"/></g>`;
-    } else {
-      const initial = tool.trim().charAt(0).toUpperCase();
-      iconSvg = `<rect x="${x + 45}" y="${y + 35}" width="50" height="50" rx="10" fill="${c.squares[2]}"/>
-                 <text x="${x + 70}" y="${y + 68}" font-family="ui-monospace,monospace" font-size="26" fill="${c.text}" text-anchor="middle">${initial}</text>`;
-    }
-
-    tiles += `<g class="tile" style="animation-delay:${delay}s">
-      <rect x="${x}" y="${y}" width="140" height="140" rx="10" fill="${c.card}" stroke="${c.border}"/>
-      ${iconSvg}
-      <text x="${x + 70}" y="${y + 120}" font-family="ui-monospace,monospace" font-size="13" fill="${c.text}" text-anchor="middle">${escapeXml(tool)}</text>
-    </g>`;
-  });
-
-  const css = `.tile{opacity:0;animation:flipIn .5s ease-out forwards}@keyframes flipIn{from{opacity:0;transform:rotateY(90deg)}to{opacity:1}}
-.build{animation:cycle 12s ease-in-out infinite}@keyframes cycle{0%{opacity:0}8%{opacity:1}78%{opacity:1}88%{opacity:0}100%{opacity:0}}`;
-
-  return cardShell(1280, 340, mode, `<g class="build"><text x="40" y="40" font-family="ui-monospace,monospace" font-size="16" fill="${c.secondary}">stack</text>${tiles}${sampleLabel(mode)}</g>`, css);
+  const days = github.calendar || [];
+  const streak = github.streak || { longest: 0, current: 0 };
+  let graph = '';
+  const weeks = Math.ceil(days.length / 7);
+  for (let w = 0; w < weeks; w++) for (let d = 0; d < 7; d++) {
+    const idx = w * 7 + d;
+    if (idx >= days.length) break;
+    const level = days[idx].count === 0 ? 0 : Math.min(4, Math.ceil(days[idx].count / 3));
+    const delay = (w * 0.015 + d * 0.01).toFixed(3);
+    graph += `<rect x="${40 + w * 15}" y="${70 + d * 15}" width="12" height="12" rx="2" fill="${c.squares[level]}" class="day" style="animation-delay:${delay}s"/>`;
+  }
+  const css = `.day{opacity:0;animation:pop .3s ease-out forwards}@keyframes pop{from{opacity:0;transform:scale(.5)}to{opacity:1}}
+.build{animation:cycle 14s ease-in-out infinite}@keyframes cycle{0%{opacity:0}8%{opacity:1}82%{opacity:1}92%{opacity:0}100%{opacity:0}}`;
+  return cardShell(1280, 280, mode, `<g class="build"><text x="40" y="40" font-family="ui-monospace,monospace" font-size="16" fill="${c.secondary}">contribution streak</text>${graph}
+    <text x="980" y="100" font-family="ui-monospace,monospace" font-size="14" fill="${c.secondary}">Total</text>
+    <text x="980" y="128" font-family="ui-monospace,monospace" font-size="28" fill="${c.text}">${github.totalContributions}</text>
+    <text x="980" y="170" font-family="ui-monospace,monospace" font-size="14" fill="${c.secondary}">Current streak</text>
+    <text x="980" y="198" font-family="ui-monospace,monospace" font-size="28" fill="${c.accent}">${streak.current} days</text>
+    <text x="980" y="240" font-family="ui-monospace,monospace" font-size="14" fill="${c.secondary}">Longest · ${streak.longest} days</text>
+    ${sampleLabel(mode)}</g>`, css);
 }
 
 async function renderProjectCard(project, mode) {
