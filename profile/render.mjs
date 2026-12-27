@@ -165,7 +165,7 @@ async function renderHeader(mode) {
   let nameSvg = '';
   const letterW = 4;
   const scale = 4;
-  const startX = 400;
+  const startX = 500;
   const startY = 100;
   let col = 0;
 
