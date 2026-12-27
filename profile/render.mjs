@@ -1,4 +1,3 @@
-
 #!/usr/bin/env node
 /**
  * Renders every card (light + dark) as self-contained animated SVGs
